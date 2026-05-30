@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.saleserp.order.controller.OrderControllerIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.806 s -- in com.saleserp.order.controller.OrderControllerIntegrationTest

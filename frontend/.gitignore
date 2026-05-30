@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.npm-cache/
+vite-dev*.log
+.env
+.env.local

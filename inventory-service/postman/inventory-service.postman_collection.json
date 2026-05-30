@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Sales ERP Inventory Service",
+    "description": "Authenticated inventory stock operations. Set inventoryServiceUrl and jwtToken collection variables before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "inventoryServiceUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "jwtToken",
+      "value": "paste-access-token-from-auth-service-login"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    },
+    {
+      "key": "warehouse",
+      "value": "MAIN"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwtToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Add Stock",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{productId}},\n  \"warehouse\": \"{{warehouse}}\",\n  \"quantity\": 25,\n  \"reference\": \"GRN-1001\"\n}"
+        },
+        "url": {
+          "raw": "{{inventoryServiceUrl}}/inventory/add",
+          "host": ["{{inventoryServiceUrl}}"],
+          "path": ["inventory", "add"]
+        }
+      }
+    },
+    {
+      "name": "Reduce Stock",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{productId}},\n  \"warehouse\": \"{{warehouse}}\",\n  \"quantity\": 5,\n  \"reference\": \"ORDER-2001\"\n}"
+        },
+        "url": {
+          "raw": "{{inventoryServiceUrl}}/inventory/reduce",
+          "host": ["{{inventoryServiceUrl}}"],
+          "path": ["inventory", "reduce"]
+        }
+      }
+    },
+    {
+      "name": "Get Stock By Product",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{inventoryServiceUrl}}/inventory/product/{{productId}}?warehouse={{warehouse}}",
+          "host": ["{{inventoryServiceUrl}}"],
+          "path": ["inventory", "product", "{{productId}}"],
+          "query": [{ "key": "warehouse", "value": "{{warehouse}}" }]
+        }
+      }
+    },
+    {
+      "name": "Inventory History",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{inventoryServiceUrl}}/inventory/history/{{productId}}",
+          "host": ["{{inventoryServiceUrl}}"],
+          "path": ["inventory", "history", "{{productId}}"]
+        }
+      }
+    }
+  ]
+}

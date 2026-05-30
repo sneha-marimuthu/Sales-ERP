@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sales_erp}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8083}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:bXlfc3VwZXJfc2VjcmV0X2tleV90aGF0X2lzX2F0X2xlYXN0XzMyX2J5dGVzX2xvbmc=}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  services:
+    product-url: ${PRODUCT_SERVICE_URL:http://localhost:8081}
+    inventory-url: ${INVENTORY_SERVICE_URL:http://localhost:8082}
+  inventory:
+    default-warehouse: ${DEFAULT_WAREHOUSE:MAIN}
+
+logging:
+  level:
+    com.saleserp.order: INFO

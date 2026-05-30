@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Sales ERP Product Service",
+    "description": "Authenticated CRUD and search requests for product-service. Set productServiceUrl and jwtToken collection variables before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "productServiceUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "jwtToken",
+      "value": "paste-access-token-from-auth-service-login"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwtToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ERP Laptop\",\n  \"sku\": \"ERP-LAP-100\",\n  \"description\": \"Business laptop for sales operations\",\n  \"category\": \"Electronics\",\n  \"price\": 65000.00,\n  \"stockQuantity\": 12,\n  \"gstPercent\": 18.00\n}"
+        },
+        "url": {
+          "raw": "{{productServiceUrl}}/products",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{productServiceUrl}}/products",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{productServiceUrl}}/products/{{productId}}",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products", "{{productId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ERP Laptop Pro\",\n  \"sku\": \"ERP-LAP-100\",\n  \"description\": \"Updated procurement laptop\",\n  \"category\": \"Electronics\",\n  \"price\": 72000.00,\n  \"stockQuantity\": 10,\n  \"gstPercent\": 18.00\n}"
+        },
+        "url": {
+          "raw": "{{productServiceUrl}}/products/{{productId}}",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products", "{{productId}}"]
+        }
+      }
+    },
+    {
+      "name": "Search Products",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{productServiceUrl}}/products/search?keyword=laptop",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products", "search"],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "laptop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{productServiceUrl}}/products/{{productId}}",
+          "host": ["{{productServiceUrl}}"],
+          "path": ["products", "{{productId}}"]
+        }
+      }
+    }
+  ]
+}
